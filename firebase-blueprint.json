@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and profile details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role"]
+    },
+    "PracticalResult": {
+      "title": "Practical Result Check",
+      "description": "Evaluation of practical tasks submitted by users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "taskId": { "type": "string" },
+        "answer": { "type": "string" },
+        "result": { "type": "string", "enum": ["correct", "needs_improvement", "incorrect"] },
+        "feedback": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "taskId", "answer", "result", "feedback"]
+    },
+    "LessonPlan": {
+      "title": "Short-term Lesson Plan (КМЖ)",
+      "description": "Generated lesson plan in Kazakhstan format",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "book": { "type": "string" },
+        "unit": { "type": "string" },
+        "topic": { "type": "string" },
+        "content": { "type": "object" },
+        "htmlContent": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "GeneratedTask": {
+      "title": "Generated Activity/Task",
+      "description": "Content for student activities",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "topic": { "type": "string" },
+        "bloomLevel": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "UserPrompt": {
+      "title": "Prompt Analysis",
+      "description": "History of prompt engineering practice",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "prompt": { "type": "string" },
+        "qualityScore": { "type": "integer" },
+        "feedback": { "type": "string" },
+        "suggestions": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "users/{userId}/lessonPlans/{planId}": {
+      "schema": "LessonPlan",
+      "description": "User's generated lesson plans"
+    },
+    "users/{userId}/generatedTasks/{taskId}": {
+      "schema": "GeneratedTask",
+      "description": "User's generated tasks"
+    },
+    "users/{userId}/prompts/{promptId}": {
+      "schema": "UserPrompt",
+      "description": "User's prompt engineering history"
+    },
+    "practicalResults/{resultId}": {
+      "schema": "PracticalResult",
+      "description": "Evaluation of practical task answers"
+    }
+  }
+}
